@@ -1,3 +1,4 @@
+# Task API - A simple FastAPI CRUD project for creating, reading, updating, and deleting to-do tasks.
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
