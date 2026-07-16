@@ -1,7 +1,11 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
-app = FastAPI()
+app = FastAPI(
+    title="Task API",
+    description="A simple CRUD API for managing to-do tasks.",
+    version="1.0"
+)
 
 class TaskCreate(BaseModel):
     title: str
