@@ -6,6 +6,10 @@ app = FastAPI()
 class TaskCreate(BaseModel):
     title: str
 
+class TaskUpdate(BaseModel):
+    title: str
+    done: bool
+
 @app.get("/", description="Shows information about the Task API")
 def home():
     return {
@@ -53,3 +57,25 @@ def create_task(task: TaskCreate):
         "message": "You successfully created a task!",
         "task": new_task
     }
+
+@app.put("/tasks/{id}", description="Update an existing task")
+def update_task(id: int, update_task: TaskUpdate):
+    if not update_task.title.strip():
+        raise HTTPException(status_code=400, detail="Empty/Invalid body")
+
+    for task in tasks:
+        if task["id"] == id:
+            task["title"] = update_task.title
+            task["done"] = update_task.done
+            return task
+
+    raise HTTPException(status_code=404, detail="Unknown ID")
+
+@app.delete("/tasks/{id}", status_code=204, description="Delete a task")
+def delete_task(id: int):
+    for task in tasks:
+        if task["id"] == id:
+            tasks.remove(task)
+            return
+
+    raise HTTPException(status_code=404, detail="Unknown Task")
